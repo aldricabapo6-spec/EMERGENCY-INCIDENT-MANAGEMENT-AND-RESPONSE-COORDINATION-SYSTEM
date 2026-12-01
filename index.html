@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Incident Management — 3D Showcase</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Import Map for Three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">EMERGENCY INCIDENT MANAGEMENT AND RESPONSE COORDINATION SYSTEM</div>
+      <div class="badge">3D HARDWARE SHOWCASE</div>
+    </nav>
+    <div class="hero">
+      <h1>Interactive 3D System Architecture</h1>
+      <p>
+        Inspect the hardware enclosures for both the Emergency Station and Responder Station directly in your browser. Drag to rotate, scroll to zoom, and right-click to pan.
+      </p>
+    </div>
+  </header>
+
+  <main class="models-container">
+    <!-- Box 1: EMERGENCY STATION -->
+    <div class="model-card">
+      <div class="viewer-box" id="emergency-viewer">
+        <div class="loading-text" id="emergency-status">Loading Emergency Station...</div>
+      </div>
+      <div class="card-info">
+        <div>
+          <h2>EMERGENCY STATION</h2>
+          <span>Path: ./EMERGENCY STATION/tinker.obj</span>
+        </div>
+        <div class="controls-hint">3D Interactive</div>
+      </div>
+    </div>
+
+    <!-- Box 2: RESPONDER STATION -->
+    <div class="model-card">
+      <div class="viewer-box" id="responder-viewer">
+        <div class="loading-text" id="responder-status">Loading Responder Station...</div>
+      </div>
+      <div class="card-info">
+        <div>
+          <h2>RESPONDER STATION</h2>
+          <span>Path: ./RESPONDER STATION/tinker.obj</span>
+        </div>
+        <div class="controls-hint">3D Interactive</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- System Features & Exhibit Highlights -->
+  <section class="exhibit-section">
+    <div class="section-card">
+      <div class="section-header">
+        <h2>System Features &amp; Capabilities</h2>
+        <span class="section-tag">AUTO-CYCLING EXHIBIT NOTES</span>
+      </div>
+      <div class="features-grid">
+        <div class="feature-box active" data-feature="alert" onclick="selectFeatureByIndex(0)">
+          <h3>1. Rapid Incident Dispatch</h3>
+          <p>Allows people on-site to trigger Fire, Security, or Medical alerts and log an ID so responders receive immediate context.</p>
+        </div>
+        <div class="feature-box" data-feature="wireless" onclick="selectFeatureByIndex(1)">
+          <h3>2. Low-Latency Station Link</h3>
+          <p>Connects the Emergency Station with the Responder Station for fast status updates and coordination during incidents.</p>
+        </div>
+        <div class="feature-box" data-feature="sensing" onclick="selectFeatureByIndex(2)">
+          <h3>3. Environmental &amp; Local Alerts</h3>
+          <p>Monitors hazard conditions such as smoke/gas while giving local visual and audible feedback right at the station.</p>
+        </div>
+        <div class="feature-box" data-feature="exhibit" onclick="selectFeatureByIndex(3)">
+          <h3>4. 3D Enclosure Inspection</h3>
+          <p>Lets exhibit visitors examine the physical layout, buttons, display, and mounting design of both stations interactively.</p>
+        </div>
+      </div>
+      <div class="feature-detail-banner" id="feature-detail">
+        <strong>Exhibit Note — Rapid Incident Dispatch:</strong> Shows how a user at the Emergency Station selects an incident type (Fire, Security, or Medical) and enters an ID so the Responder Station knows what is happening and where to respond.
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Use Instructions & Interactive Exhibit Controls -->
+  <section class="exhibit-section">
+    <div class="section-card">
+      <div class="section-header">
+        <h2>How to Use &amp; Interactive Exhibit Demo</h2>
+        <span class="section-tag">AUTO-CYCLING DEMO</span>
+      </div>
+
+      <ol class="instructions-list">
+        <li><strong>Rotate the 3D Models:</strong> Click and drag inside either station box to view front, side, back, and top angles.</li>
+        <li><strong>Zoom &amp; Pan:</strong> Scroll the mouse wheel to zoom in on hardware details, or right-click and drag to pan.</li>
+        <li><strong>Test Exhibit Scenarios:</strong> Watch the automatic scenario cycle or click a button below to jump to a specific emergency workflow.</li>
+      </ol>
+
+      <div class="exhibit-controls">
+        <button class="exhibit-btn fire" onclick="runDemoScenarioByIndex(0)">Simulate Fire Alert</button>
+        <button class="exhibit-btn medical" onclick="runDemoScenarioByIndex(1)">Simulate Medical Alert</button>
+        <button class="exhibit-btn security" onclick="runDemoScenarioByIndex(2)">Simulate Security Alert</button>
+      </div>
+
+      <div class="exhibit-status-bar" id="exhibit-demo-output">
+        <strong>FIRE ALERT TRIGGERED:</strong> Emergency Station flags a Fire incident and notifies the Responder Station immediately for priority dispatch and hazard response.
+      </div>
+    </div>
+  </section>
+
+  <!-- Left: 3-Image Group Photo Slider | Right: 9 Group Members -->
+  <section class="exhibit-section">
+    <div class="section-card">
+      <div class="section-header">
+        <h2>Group Photos &amp; Members</h2>
+        <span class="section-tag">9-MEMBER TEAM</span>
+      </div>
+
+      <div class="gallery-members-split">
+        <!-- Left Side: 3-Image Group Photo Slider -->
+        <div class="slider-column">
+          <div class="slider-wrapper" aria-label="3-Slide Group Photos">
+            <div class="slide-item active">
+              <img src="slide1.jpg" alt="Group Photo 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="slide-fallback" style="display:none;">
+                <strong>Group Photo 1</strong>
+                <span>Add <code>slide1.jpg</code> inside your <code>cuutu</code> folder.</span>
+              </div>
+              <div class="slide-caption">Group Photo 1 / 3</div>
+            </div>
+
+            <div class="slide-item">
+              <img src="slide2.jpg" alt="Group Photo 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="slide-fallback" style="display:none;">
+                <strong>Group Photo 2</strong>
+                <span>Add <code>slide2.jpg</code> inside your <code>cuutu</code> folder.</span>
+              </div>
+              <div class="slide-caption">Group Photo 2 / 3</div>
+            </div>
+
+            <div class="slide-item">
+              <img src="slide3.jpg" alt="Group Photo 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="slide-fallback" style="display:none;">
+                <strong>Group Photo 3</strong>
+                <span>Add <code>slide3.jpg</code> inside your <code>cuutu</code> folder.</span>
+              </div>
+              <div class="slide-caption">Group Photo 3 / 3</div>
+            </div>
+
+            <button class="slider-btn prev" onclick="changeSlide(-1)" aria-label="Previous slide">&#10094;</button>
+            <button class="slider-btn next" onclick="changeSlide(1)" aria-label="Next slide">&#10095;</button>
+          </div>
+
+          <div class="slider-dots">
+            <button class="dot-btn active" onclick="goToSlide(0)" aria-label="Go to group photo 1"></button>
+            <button class="dot-btn" onclick="goToSlide(1)" aria-label="Go to group photo 2"></button>
+            <button class="dot-btn" onclick="goToSlide(2)" aria-label="Go to group photo 3"></button>
+          </div>
+        </div>
+
+        <!-- Right Side: 9 Group Members (Not Clickable) -->
+        <div class="members-column">
+          <div class="members-column-header">
+            <h3>Group Members</h3>
+            <span>9 Members</span>
+          </div>
+
+          <div class="members-grid">
+            <div class="member-card">ABADINES, RANDY</div>
+            <div class="member-card">ABAPO, ALDRIC</div>
+            <div class="member-card">ADAN, JAMES</div>
+            <div class="member-card">ARELLANO, JAYMAR</div>
+            <div class="member-card">CALIWAN, JAMES</div>
+            <div class="member-card">DELA CRUZ, JAIRUS</div>
+            <div class="member-card">GADOR, JAMES</div>
+            <div class="member-card">LIRIO, JOHN BERT</div>
+            <div class="member-card">SERILLANO, JOCEL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const featureOrder = [
+      {
+        key: 'alert',
+        note: '<strong>Exhibit Note — Rapid Incident Dispatch:</strong> Shows how a user at the Emergency Station selects an incident type (Fire, Security, or Medical) and enters an ID so the Responder Station knows what is happening and where to respond.'
+      },
+      {
+        key: 'wireless',
+        note: '<strong>Exhibit Note — Low-Latency Station Link:</strong> Demonstrates real-time communication between the field Emergency Station and the Responder Station without relying on external cloud servers.'
+      },
+      {
+        key: 'sensing',
+        note: '<strong>Exhibit Note — Environmental &amp; Local Alerts:</strong> Highlights how local sensors and indicators warn nearby people immediately while forwarding alerts to responders.'
+      },
+      {
+        key: 'exhibit',
+        note: '<strong>Exhibit Note — 3D Enclosure Inspection:</strong> Visitors can rotate and zoom both Tinkercad models to inspect component placement, access panels, and station ergonomics.'
+      }
+    ];
+
+    let currentFeatureIndex = 0;
+
+    function selectFeatureByIndex(index) {
+      const boxes = document.querySelectorAll('.feature-box');
+      if (!boxes.length) return;
+      currentFeatureIndex = ((index % boxes.length) + boxes.length) % boxes.length;
+      boxes.forEach((box, i) => box.classList.toggle('active', i === currentFeatureIndex));
+      document.getElementById('feature-detail').innerHTML = featureOrder[currentFeatureIndex].note;
+    }
+
+    setInterval(() => {
+      selectFeatureByIndex(currentFeatureIndex + 1);
+    }, 3500);
+
+    const scenarioOrder = [
+      '<strong>FIRE ALERT TRIGGERED:</strong> Emergency Station flags a Fire incident and notifies the Responder Station immediately for priority dispatch and hazard response.',
+      '<strong>MEDICAL ALERT TRIGGERED:</strong> Emergency Station logs a Medical request and alerts responders so first-aid assistance can be routed quickly.',
+      '<strong>SECURITY ALERT TRIGGERED:</strong> Emergency Station signals a Security concern to the Responder Station for immediate verification and coordination.'
+    ];
+
+    let currentScenarioIndex = 0;
+
+    function runDemoScenarioByIndex(index) {
+      currentScenarioIndex = ((index % scenarioOrder.length) + scenarioOrder.length) % scenarioOrder.length;
+      document.getElementById('exhibit-demo-output').innerHTML = scenarioOrder[currentScenarioIndex];
+    }
+
+    setInterval(() => {
+      runDemoScenarioByIndex(currentScenarioIndex + 1);
+    }, 3500);
+
+    let currentSlide = 0;
+    function showSlide(index) {
+      const slides = document.querySelectorAll('.slide-item');
+      const dots = document.querySelectorAll('.dot-btn');
+      if (!slides.length) return;
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    function changeSlide(step) {
+      showSlide(currentSlide + step);
+    }
+
+    function goToSlide(index) {
+      showSlide(index);
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+    import { MTLLoader } from 'three/addons/loaders/MTLLoader.js';
+
+    function init3DViewer(containerId, statusId, folderPath) {
+      const container = document.getElementById(containerId);
+      const statusEl = document.getElementById(statusId);
+
+      // Scene, Camera, Renderer
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 2000);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(window.devicePixelRatio);
+      container.appendChild(renderer.domElement);
+
+      // Studio Lighting
+      const ambientLight = new THREE.AmbientLight(0xffffff, 1.3);
+      scene.add(ambientLight);
+
+      const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.8);
+      dirLight1.position.set(50, 100, 75);
+      scene.add(dirLight1);
+
+      const dirLight2 = new THREE.DirectionalLight(0x90cdf4, 0.9);
+      dirLight2.position.set(-50, -40, -50);
+      scene.add(dirLight2);
+
+      // Orbit Controls (Rotate, Zoom, Pan)
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 1.5;
+
+      // Load MTL (Colors/Materials) then OBJ (3D Geometry)
+      const mtlLoader = new MTLLoader();
+      mtlLoader.setPath(folderPath);
+      mtlLoader.load(
+        'obj.mtl',
+        (materials) => {
+          materials.preload();
+          const objLoader = new OBJLoader();
+          objLoader.setMaterials(materials);
+          objLoader.setPath(folderPath);
+
+          objLoader.load(
+            'tinker.obj',
+            (object) => {
+              // 1. Rotate first so Tinkercad's Z-up axis becomes Y-up
+              object.rotation.x = -Math.PI / 2;
+              object.updateMatrixWorld(true);
+
+              // 2. Measure and center using the rotated bounding box
+              const box = new THREE.Box3().setFromObject(object);
+              const center = box.getCenter(new THREE.Vector3());
+
+              object.position.sub(center);
+              object.updateMatrixWorld(true);
+
+              // 3. Position camera so the full model fits comfortably in the box
+              const rotatedBox = new THREE.Box3().setFromObject(object);
+              const rotatedSize = rotatedBox.getSize(new THREE.Vector3());
+              const maxDim = Math.max(rotatedSize.x, rotatedSize.y, rotatedSize.z) || 1;
+              const fov = camera.fov * (Math.PI / 180);
+              const cameraDistance = (maxDim / 2) / Math.sin(fov / 2) * 1.45;
+
+              camera.position.set(0, maxDim * 0.25, cameraDistance);
+              camera.near = cameraDistance / 100;
+              camera.far = cameraDistance * 100;
+              camera.updateProjectionMatrix();
+
+              controls.target.set(0, 0, 0);
+              controls.update();
+
+              scene.add(object);
+              statusEl.style.display = 'none';
+            },
+            undefined,
+            (err) => {
+              statusEl.textContent = 'Error loading tinker.obj';
+              console.error(err);
+            }
+          );
+        },
+        undefined,
+        (err) => {
+          statusEl.textContent = 'Error loading obj.mtl (Make sure ZIP is extracted)';
+          console.error(err);
+        }
+      );
+
+      // Handle Window Resize
+      window.addEventListener('resize', () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      // Animation Loop
+      function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // Initialize both boxes using your exact folder names
+    init3DViewer('emergency-viewer', 'emergency-status', './EMERGENCY STATION/');
+    init3DViewer('responder-viewer', 'responder-status', './RESPONDER STATION/');
+  </script>
+</body>
+</html>
